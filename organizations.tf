@@ -12,27 +12,32 @@ terraform {
   }
 }
 
+# The organization already exists (this runs from its management account),
+# so read it as a data source instead of declaring a resource that would
+# try to create a second organization.
+data "aws_organizations_organization" "org" {}
+
 # -----------------------------------------------------------------------------
 # 1. Organizational Units — the district map of the landing zone
 # -----------------------------------------------------------------------------
 resource "aws_organizations_organizational_unit" "security" {
   name      = "Security"
-  parent_id = aws_organizations_organization.org.roots[0].id
+  parent_id = data.aws_organizations_organization.org.roots[0].id
 }
 
 resource "aws_organizations_organizational_unit" "infrastructure" {
   name      = "Infrastructure"
-  parent_id = aws_organizations_organization.org.roots[0].id
+  parent_id = data.aws_organizations_organization.org.roots[0].id
 }
 
 resource "aws_organizations_organizational_unit" "workloads" {
   name      = "Workloads"
-  parent_id = aws_organizations_organization.org.roots[0].id
+  parent_id = data.aws_organizations_organization.org.roots[0].id
 }
 
 resource "aws_organizations_organizational_unit" "sandbox" {
   name      = "Sandbox"
-  parent_id = aws_organizations_organization.org.roots[0].id
+  parent_id = data.aws_organizations_organization.org.roots[0].id
 }
 
 # -----------------------------------------------------------------------------
@@ -105,7 +110,7 @@ resource "aws_organizations_policy" "deny_gpu_in_sandbox" {
 # -----------------------------------------------------------------------------
 resource "aws_organizations_policy_attachment" "root_deny_leave" {
   policy_id = aws_organizations_policy.deny_leave_org.id
-  target_id = aws_organizations_organization.org.roots[0].id
+  target_id = data.aws_organizations_organization.org.roots[0].id
 }
 
 resource "aws_organizations_policy_attachment" "workloads_regions" {
