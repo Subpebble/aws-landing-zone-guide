@@ -158,7 +158,7 @@ everything except the management account.
 - [`landing_zone_sim.py`](landing_zone_sim.py) — the two experiments above.
   Run it: `python3 landing_zone_sim.py`
 - [`organizations.tf`](organizations.tf) — the OU tree + three guardrail
-  SCPs (deny-leave-org, approved regions, required tags) as Terraform.
+  SCPs (deny-leave-org, approved regions, no expensive instances in Sandbox) as Terraform.
   Run only from the management account, and read `terraform plan` twice:
   SCPs are deny rules, and a bad one locks out real work. Test on the
   Sandbox OU first.
